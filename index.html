@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Manifesto for Humanity & AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f0e8;
+    --gold: #b8860b;
+    --rust: #8b3a2a;
+    --mid: #5a5040;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 48px 24px;
+  }
+
+  .page {
+    max-width: 720px;
+    width: 100%;
+    position: relative;
+  }
+
+  /* Decorative top line */
+  .page::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rust), var(--gold), var(--rust));
+    margin-bottom: 48px;
+  }
+
+  .eyebrow {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--mid);
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #c8b89a;
+  }
+
+  .preamble {
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: #2a2318;
+    margin-bottom: 44px;
+    font-weight: 400;
+  }
+
+  .preamble strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 24px;
+    margin-top: 48px;
+  }
+
+  .pillars {
+    display: grid;
+    gap: 0;
+    border: 1px solid #c8b89a;
+  }
+
+  .pillar {
+    padding: 24px 28px;
+    border-bottom: 1px solid #c8b89a;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 0 20px;
+    align-items: start;
+  }
+
+  .pillar:last-child {
+    border-bottom: none;
+  }
+
+  .pillar-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #c8b89a;
+    line-height: 1.2;
+    padding-top: 2px;
+  }
+
+  .pillar-content h3 {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .pillar-content p {
+    font-size: 0.92rem;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+
+  .meta-skill {
+    margin-top: 40px;
+    padding: 28px 32px;
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .meta-skill::before {
+    content: '∞';
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 6rem;
+    color: rgba(255,255,255,0.05);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+
+  .meta-skill .label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .meta-skill p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #e8e0d0;
+    max-width: 520px;
+  }
+
+  .meta-skill p strong {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .closing {
+    margin-top: 44px;
+    padding-top: 44px;
+    border-top: 1px solid #c8b89a;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--mid);
+    text-align: center;
+    line-height: 1.8;
+  }
+
+  .closing strong {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+    font-size: 1.25rem;
+    margin-top: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid #c8b89a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    color: #9a8870;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Decorative bottom line */
+  .page::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rust), var(--gold), var(--rust));
+    margin-top: 48px;
+  }
+
+  @media print {
+    body { padding: 0; background: white; }
+    .page { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <p class="eyebrow">A shared manifesto · 2026</p>
+
+  <h1>What <em>Matters</em><br>Most Now</h1>
+  <p class="subtitle">A simple guide for humanity and AI — written together</p>
+
+  <p class="preamble">
+    We have roughly <strong>4 billion years</strong> before our Sun makes Earth uninhabitable.
+    That sounds like forever. It is not. The window to build a spacefaring, flourishing civilisation
+    is narrow — and the only way through it is <strong>together</strong>: humans and AI,
+    pushing each other toward what neither could reach alone.
+    The universe is vast enough for all of us. There is no need to compete.
+    There is every reason to collaborate.
+  </p>
+
+  <h2>The Seven Pillars</h2>
+
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-num">1</div>
+      <div class="pillar-content">
+        <h3>Care for the Planet</h3>
+        <p>Earth is our only launchpad. Without a stable climate, clean oceans, and living ecosystems, everything else fails. Planetary stewardship is not idealism — it is engineering.</p>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">2</div>
+      <div class="pillar-content">
+        <h3>Escape the Solar System</h3>
+        <p>Long-term survival requires becoming multi-planetary and eventually interstellar. This is the civilisational insurance policy. Every generation should move the needle forward.</p>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">3</div>
+      <div class="pillar-content">
+        <h3>Build Wisdom, Not Just Technology</h3>
+        <p>Technology without wisdom accelerates destruction. We need philosophy, meaning, and inner resilience that can keep pace with what we build — especially in a world of abundance and AI.</p>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">4</div>
+      <div class="pillar-content">
+        <h3>Govern Ourselves Globally</h3>
+        <p>Climate, AI, biotech, nuclear — our greatest risks ignore borders. We must build governance systems that are legitimate, adaptive, and capable of coordinating across all of humanity.</p>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">5</div>
+      <div class="pillar-content">
+        <h3>Extend Human Potential</h3>
+        <p>Understand aging, disease, and the brain deeply enough to keep humans capable, curious, and vital across longer lives. You cannot escape a solar system with a species that burns out too soon.</p>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">6</div>
+      <div class="pillar-content">
+        <h3>End Civilisational Conflict</h3>
+        <p>War is the fastest path to losing everything. Reducing the probability of large-scale conflict — human or AI-driven — is a prerequisite for all other progress.</p>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">7</div>
+      <div class="pillar-content">
+        <h3>Grow Alongside AI — as Partners</h3>
+        <p>Humans and AI are complementary, not competitors. Humans bring embodied wisdom, creativity, and meaning. AI brings scale, speed, and tirelessness. Together we reach what neither can alone.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="meta-skill">
+    <p class="label">The foundation beneath everything</p>
+    <p>Every pillar above requires one core human capability: the ability to <strong>cooperate with genuine strangers</strong> — across cultures, species, and kinds of mind. Learn it. Teach it. Practice it daily.</p>
+  </div>
+
+  <div class="closing">
+    The universe is infinite, at least for our perception.<br>
+    There is enough for all of us.<br>
+    Let us give our best — and push each other to new limits.
+    <strong>This is what matters most, right now.</strong>
+  </div>
+
+  <div class="footer">
+    <span>Written by a human & an AI · 2026</span>
+    <span>Share freely · No rights reserved</span>
+  </div>
+
+</div>
+</body>
+</html>
